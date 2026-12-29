@@ -1,0 +1,11 @@
+[project]
+name = "novadar-voc-platform"
+version = "1.0.0"
+description = "End-to-end Voice of Customer (VoC) Decision Intelligence Platform: Kimball Data Warehouse (dbt + PostgreSQL/pgvector), Multi-Label NLP MLOps (MLflow + FastAPI), Streamlit BI & Supervised ReAct Gemini Agent."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

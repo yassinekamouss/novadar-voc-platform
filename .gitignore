@@ -1,0 +1,35 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Generated raw & bronze data (reproducible via scripts/generer_donnees.py)
+data/sources/
+data/bronze/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# dbt build artifacts & logs
+dwh/target/
+dwh/dbt_packages/
+dwh/logs/
+
+# MLflow tracking DB & model binary artifacts
+ml/mlflow.db
+ml/mlruns/
+ml/artifacts/
+mlruns/
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

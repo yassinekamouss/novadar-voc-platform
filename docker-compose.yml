@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: novadar-postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:-postgres_admin_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-novadar}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d novadar"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  nlp-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: novadar-voc-app:latest
+    container_name: novadar-nlp-api
+    restart: unless-stopped
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      VOC_DSN: "host=postgres port=5432 dbname=novadar user=voc_admin password=${VOC_ADMIN_PASSWORD:-voc_pipeline_dev}"
+      MLFLOW_TRACKING_URI: "sqlite:////app/ml/mlflow.db"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  bi-assistant:
+    image: novadar-voc-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: novadar-streamlit
+    restart: unless-stopped
+    command: streamlit run bi/app.py --server.port 8501 --server.address 0.0.0.0
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      VOC_DSN: "host=postgres port=5432 dbname=novadar user=voc_admin password=${VOC_ADMIN_PASSWORD:-voc_pipeline_dev}"
+      VOC_DSN_BI: "host=postgres port=5432 dbname=novadar user=bi_lecteur password=${VOC_BI_PASSWORD:-voc_bi_readonly}"
+      VOC_DSN_ASSISTANT: "host=postgres port=5432 dbname=novadar user=assistant_lecteur password=${VOC_ASSISTANT_PASSWORD:-voc_assistant_readonly}"
+      VOC_REGION_PASSWORD: "${VOC_REGION_PASSWORD:-voc_region_readonly}"
+      NLP_API_URL: "http://nlp-api:8000"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nlp-api:
+        condition: service_started
+
+  airflow:
+    image: apache/airflow:2.10.4-python3.11
+    container_name: novadar-airflow
+    command: standalone
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      POSTGRES_HOST: postgres
+      VOC_DSN: "host=postgres port=5432 dbname=novadar user=voc_admin password=${VOC_ADMIN_PASSWORD:-voc_pipeline_dev}"
+      NLP_API_URL: "http://nlp-api:8000"
+      _PIP_ADDITIONAL_REQUIREMENTS: "dbt-core dbt-postgres pandas pyarrow psycopg2-binary scikit-learn mlflow-skinny rank-bm25 httpx python-dotenv"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/opt/projet
+      - ./airflow/dags:/opt/airflow/dags
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

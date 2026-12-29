@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+data/sources
+data/bronze
+dwh/target
+dwh/logs
+ml/mlruns
+.pytest_cache
+.env
