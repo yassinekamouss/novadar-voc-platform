@@ -1,0 +1,16 @@
+categorie_brute,code_categorie,libelle_categorie
+LIV,LIV,Livraison
+Livraison,LIV,Livraison
+LIVRAISON,LIV,Livraison
+livraison,LIV,Livraison
+PRD,PRD,Produit défectueux
+Produit défectueux,PRD,Produit défectueux
+Panne produit,PRD,Produit défectueux
+SAV,PRD,Produit défectueux
+FAC,FAC,Facturation
+Facturation,FAC,Facturation
+RMB,RMB,Remboursement
+Remboursement,RMB,Remboursement
+AUT,AUT,Autre demande
+Autre,AUT,Autre demande
+Divers,AUT,Autre demande

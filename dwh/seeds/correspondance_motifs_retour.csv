@@ -1,0 +1,17 @@
+motif_brut,code_motif
+DEF,DEF
+DEFECT,DEF
+Défectueux,DEF
+01,DEF
+NCD,NCD
+Non conforme,NCD
+02,NCD
+ABI,ABI
+Colis endommagé,ABI
+03,ABI
+RET,RET
+Rétractation,RET
+04,RET
+ERR,ERR
+Erreur commande,ERR
+05,ERR

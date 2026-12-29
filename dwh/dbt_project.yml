@@ -1,0 +1,38 @@
+name: novadar_voc
+version: '1.0.0'
+config-version: 2
+profile: novadar_voc
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  novadar_voc:
+    argent:
+      +schema: argent
+      +materialized: table
+    or:
+      +schema: or
+      +materialized: table
+    semantique:
+      +schema: semantique
+      +materialized: view
+      +grants:
+        select:
+          - bi_lecteur
+          - assistant_lecteur
+          - resp_nord
+          - resp_centre
+          - resp_fes_meknes
+          - resp_oriental
+          - resp_sud
+
+seeds:
+  novadar_voc:
+    +schema: argent

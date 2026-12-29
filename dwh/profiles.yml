@@ -1,0 +1,12 @@
+novadar_voc:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: voc_admin
+      password: "{{ env_var('VOC_ADMIN_PASSWORD', 'voc_pipeline_dev') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'novadar') }}"
+      schema: argent
+      threads: 4

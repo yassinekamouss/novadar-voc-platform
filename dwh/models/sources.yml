@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Tables miroirs brutes alimentées par ingestion/extraire.py depuis la zone Bronze Parquet."
+    tables:
+      - name: ventes
+      - name: retours
+      - name: livraisons
+      - name: avis
+      - name: avis_annotes
+      - name: nps
+      - name: tickets
+      - name: crm_clients
+      - name: crm_segments_fidelite
+      - name: ref_produits
+      - name: ref_fournisseurs
+      - name: ref_transporteurs
+      - name: ref_villes
+      - name: ref_motifs_retour
+      - name: ref_themes
+      - name: ref_catalogue_actions
+      - name: ref_correspondance_articles

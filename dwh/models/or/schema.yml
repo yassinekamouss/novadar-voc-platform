@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: id_date
+        tests: [unique, not_null]
+  - name: dim_produit
+    columns:
+      - name: id_produit
+        tests: [unique, not_null]
+      - name: sku
+        tests: [not_null]
+  - name: dim_client
+    columns:
+      - name: id_client_sk
+        tests: [unique, not_null]
+  - name: dim_geographie
+    columns:
+      - name: id_geographie
+        tests: [unique, not_null]
+  - name: dim_canal
+    columns:
+      - name: id_canal
+        tests: [unique, not_null]
+  - name: dim_transporteur
+    columns:
+      - name: id_transporteur
+        tests: [unique, not_null]
+  - name: dim_motif_retour
+    columns:
+      - name: id_motif
+        tests: [unique, not_null]
+  - name: dim_theme
+    columns:
+      - name: id_theme
+        tests: [unique, not_null]
+  - name: dim_source_avis
+    columns:
+      - name: id_source_avis
+        tests: [unique, not_null]
+
+  - name: fait_vente
+    columns:
+      - name: id_commande
+        tests: [not_null]
+      - name: id_produit
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_produit'), field: id_produit}
+      - name: id_client_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_client'), field: id_client_sk}
+      - name: id_geographie
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_geographie'), field: id_geographie}
+
+  - name: fait_retour
+    columns:
+      - name: id_retour
+        tests: [unique, not_null]
+      - name: id_produit
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_produit'), field: id_produit}
+      - name: id_motif
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_motif_retour'), field: id_motif}
+
+  - name: fait_livraison
+    columns:
+      - name: id_commande
+        tests: [unique, not_null]
+      - name: id_transporteur
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_transporteur'), field: id_transporteur}
+
+  - name: fait_avis
+    columns:
+      - name: id_avis
+        tests: [unique, not_null]
+      - name: id_produit
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_produit'), field: id_produit}
+
+  - name: fait_reponse_nps
+    columns:
+      - name: id_reponse
+        tests: [unique, not_null]
+
+  - name: fait_ticket
+    columns:
+      - name: id_ticket
+        tests: [unique, not_null]
