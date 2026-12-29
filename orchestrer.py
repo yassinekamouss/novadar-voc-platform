@@ -113,7 +113,7 @@ def scorer_verbatims_si_disponible() -> bool:
     if res.returncode != 0:
         print(res.stderr)
         return False
-    return executer_dbt('run --select pont_verbatim_theme', suffixe='_build')
+    return executer_dbt('run --select pont_verbatim_theme+', suffixe='_build')
 
 
 def publier(id_execution: str, date_donnees: dt.date | None = None) -> bool:

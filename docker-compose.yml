@@ -32,7 +32,8 @@ services:
     environment:
       POSTGRES_HOST: postgres
       VOC_DSN: "host=postgres port=5432 dbname=novadar user=voc_admin password=${VOC_ADMIN_PASSWORD:-voc_pipeline_dev}"
-      MLFLOW_TRACKING_URI: "sqlite:////app/ml/mlflow.db"
+      MLFLOW_TRACKING_URI: "file:./ml/mlruns"
+      MLFLOW_ALLOW_FILE_STORE: "true"
     ports:
       - "8000:8000"
     volumes:

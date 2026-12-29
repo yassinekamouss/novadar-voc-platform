@@ -17,7 +17,6 @@
 {%- endmacro %}
 
 {% macro cle_primaire(colonnes) -%}
-    {% set nom_contrainte = ('pk_' ~ this.identifier ~ '_' ~ (modules.re.sub('[^a-z0-9]+', '_', colonnes | lower)))[:60] %}
     DO $$
     BEGIN
         IF NOT EXISTS (
@@ -25,7 +24,7 @@
             WHERE c.contype = 'p'
               AND c.conrelid = '{{ this }}'::regclass
         ) THEN
-            ALTER TABLE {{ this }} ADD CONSTRAINT {{ nom_contrainte }} PRIMARY KEY ({{ colonnes }});
+            ALTER TABLE {{ this }} ADD PRIMARY KEY ({{ colonnes }});
         END IF;
     END $$;
 {%- endmacro %}

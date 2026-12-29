@@ -16,6 +16,8 @@ import os
 import re
 import warnings
 
+os.environ.setdefault('MLFLOW_ALLOW_FILE_STORE', 'true')
+
 import joblib
 import mlflow
 import numpy as np
@@ -35,7 +37,8 @@ load_dotenv()
 
 SRC = os.environ.get('VOC_SOURCES', 'data/sources')
 ARTIFACT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'artifacts')
-MLFLOW_URI = os.environ.get('MLFLOW_TRACKING_URI', 'sqlite:///ml/mlflow.db')
+_RAW_URI = os.environ.get('MLFLOW_TRACKING_URI', 'file:./ml/mlruns')
+MLFLOW_URI = 'file:./ml/mlruns' if _RAW_URI.startswith('sqlite:') else _RAW_URI
 VERSION_MODELE = 'voc-hybrid-calibrated-v1'
 
 EMAIL_RE = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
