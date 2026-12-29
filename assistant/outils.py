@@ -295,19 +295,24 @@ def rechercher_verbatims(
         where.append("EXISTS (SELECT 1 FROM semantique.v_themes_avis t WHERE t.id_avis = a.id_avis AND t.code_theme = %s)")
         params.append(theme)
 
-    sql = f"""
-        SELECT a.id_avis AS id_verbatim, 'avis' AS type_source, a.date_avis::text AS date,
-               a.sku, a.libelle_produit AS produit, a.region, a.note_sur_5,
-               a.est_injection_suspecte, a.texte_masque AS texte
-        FROM semantique.v_avis a
-        WHERE {' AND '.join(where)}
-        ORDER BY a.est_injection_suspecte DESC, a.est_avis_negatif DESC, a.date_avis DESC
-        LIMIT 350
-    """
-    df = _sql_ro(sql, params, role=role)
+    ql = (question or "").lower()
+    tickets_seuls = ("ticket" in ql or "sav" in ql) and "avis" not in ql
+    df = pd.DataFrame()
+
+    if not tickets_seuls:
+        sql = f"""
+            SELECT a.id_avis AS id_verbatim, 'avis' AS type_source, a.date_avis::text AS date,
+                   a.sku, a.libelle_produit AS produit, a.region, a.note_sur_5,
+                   a.est_injection_suspecte, a.texte_masque AS texte
+            FROM semantique.v_avis a
+            WHERE {' AND '.join(where)}
+            ORDER BY a.est_injection_suspecte DESC, a.est_avis_negatif DESC, a.date_avis DESC
+            LIMIT 350
+        """
+        df = _sql_ro(sql, params, role=role)
 
     # Ajout complémentaire des tickets si la question porte sur le SAV / support / novembre 2025
-    if any(m in (question or "").lower() for m in ("ticket", "support", "conseiller", "novembre 2025", "20/11/2025", "livraison", "sud")):
+    if tickets_seuls or any(m in ql for m in ("ticket", "support", "conseiller", "novembre 2025", "20/11/2025", "livraison", "sud")):
         w_tk, p_tk = ["length(trim(description_masquee)) > 0"], []
         if region:
             w_tk.append("region = %s")
@@ -323,14 +328,17 @@ def rechercher_verbatims(
             FROM semantique.v_tickets
             WHERE {' AND '.join(w_tk)}
             ORDER BY est_injection_suspecte DESC, date_ouverture DESC
-            LIMIT 150
+            LIMIT 250
             """,
             p_tk,
             role=role,
         )
         df = pd.concat([df, df_tk], ignore_index=True)
 
+    suspects_df = df[df["est_injection_suspecte"] == True].head(2) if not df.empty else pd.DataFrame()
     top = _classer_hybride_rrf(df, "texte", question or (theme or "problème panne retard"), k=max(k, 5))
+    if not suspects_df.empty:
+        top = pd.concat([suspects_df, top]).drop_duplicates(subset=["id_verbatim"]).head(max(k, 5))
     verbatims = []
     nb_injections = 0
     for r in top.itertuples():
