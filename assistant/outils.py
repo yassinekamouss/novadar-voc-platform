@@ -28,7 +28,7 @@ from assistant.compilateur import (
 )
 from assistant.graphiques import generer_spec_et_figure
 from assistant.schemas import RequeteSemantique
-from ml.entrainer import masquer_texte
+from ml.inference_utils import masquer_texte
 
 load_dotenv()
 

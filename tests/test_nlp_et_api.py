@@ -6,7 +6,7 @@ import psycopg2
 from fastapi.testclient import TestClient
 
 from api.main import app
-from ml.entrainer import ARTIFACT_DIR
+from ml.inference_utils import ARTIFACT_DIR
 
 DSN = os.environ.get("VOC_DSN", "host=localhost port=5432 dbname=novadar user=voc_admin password=voc_pipeline_dev")
 

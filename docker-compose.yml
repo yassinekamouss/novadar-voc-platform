@@ -22,34 +22,29 @@ services:
   nlp-api:
     build:
       context: .
-      dockerfile: Dockerfile
-    image: novadar-voc-app:latest
+      dockerfile: api/Dockerfile
+    image: novadar-nlp-api:latest
     container_name: novadar-nlp-api
     restart: unless-stopped
-    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
     env_file:
       - .env
-    environment:
-      POSTGRES_HOST: postgres
-      VOC_DSN: "host=postgres port=5432 dbname=novadar user=voc_admin password=${VOC_ADMIN_PASSWORD:-voc_pipeline_dev}"
-      MLFLOW_TRACKING_URI: "file:./ml/mlruns"
-      MLFLOW_ALLOW_FILE_STORE: "true"
     ports:
       - "8000:8000"
     volumes:
-      - ./:/app
-    depends_on:
-      postgres:
-        condition: service_healthy
+      - ./ml/artifacts:/app/ml/artifacts:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   bi-assistant:
-    image: novadar-voc-app:latest
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: bi/Dockerfile
+    image: novadar-bi-assistant:latest
     container_name: novadar-streamlit
     restart: unless-stopped
-    command: streamlit run bi/app.py --server.port 8501 --server.address 0.0.0.0
     env_file:
       - .env
     environment:
@@ -58,16 +53,17 @@ services:
       VOC_DSN_BI: "host=postgres port=5432 dbname=novadar user=bi_lecteur password=${VOC_BI_PASSWORD:-voc_bi_readonly}"
       VOC_DSN_ASSISTANT: "host=postgres port=5432 dbname=novadar user=assistant_lecteur password=${VOC_ASSISTANT_PASSWORD:-voc_assistant_readonly}"
       VOC_REGION_PASSWORD: "${VOC_REGION_PASSWORD:-voc_region_readonly}"
+      VOC_DOCUMENTS: "/app/data/sources/documents"
       NLP_API_URL: "http://nlp-api:8000"
     ports:
       - "8501:8501"
     volumes:
-      - ./:/app
+      - ./data/sources/documents:/app/data/sources/documents:ro
     depends_on:
       postgres:
         condition: service_healthy
       nlp-api:
-        condition: service_started
+        condition: service_healthy
 
   airflow:
     image: apache/airflow:2.10.4-python3.11

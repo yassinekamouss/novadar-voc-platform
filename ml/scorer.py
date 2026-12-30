@@ -12,7 +12,7 @@ import pandas as pd
 import psycopg2
 from dotenv import load_dotenv
 
-from ml.entrainer import ARTIFACT_DIR, predire_avec_seuils
+from ml.inference_utils import ARTIFACT_DIR, extraire_termes_lot, predire_avec_seuils
 
 load_dotenv()
 DSN = os.environ.get('VOC_DSN', 'host=localhost port=5432 dbname=novadar user=voc_admin password=voc_pipeline_dev')

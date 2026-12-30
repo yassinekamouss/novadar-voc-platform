@@ -1,0 +1,13 @@
+# Dépendances strictes de l'application Streamlit BI & Assistant (sans dbt-core, FastAPI, uvicorn ni MLflow)
+streamlit>=1.39.0
+plotly>=5.24.0
+altair>=5.4.0
+pandas>=2.2.0
+numpy>=1.26.0
+psycopg2-binary>=2.9.9
+pydantic>=2.8.0
+httpx>=0.27.0
+rank-bm25>=0.2.2
+scikit-learn>=1.5.0
+scipy>=1.13.0
+python-dotenv>=1.0.1

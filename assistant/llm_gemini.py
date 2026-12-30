@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 from dotenv import load_dotenv
 
-from ml.entrainer import masquer_texte
+from ml.inference_utils import masquer_texte
 
 load_dotenv()
 

@@ -14,8 +14,12 @@ import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from ml.entrainer import ARTIFACT_DIR, masquer_texte, predire_avec_seuils
-from ml.scorer import extraire_termes_lot
+from ml.inference_utils import (
+    ARTIFACT_DIR,
+    extraire_termes_lot,
+    masquer_texte,
+    predire_avec_seuils,
+)
 
 STATE: dict = {}
 
