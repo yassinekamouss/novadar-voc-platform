@@ -165,6 +165,7 @@ def generer_spec_et_figure(req: RequeteSemantique, res_kpi: dict[str, Any]) -> t
 
     fig.update_layout(
         height=390,
+        title=dict(text=titre, font=dict(size=13.5)),
         margin=dict(t=52, b=24),
     )
     return spec_validee, fig

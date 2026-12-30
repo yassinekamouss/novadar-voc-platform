@@ -184,14 +184,14 @@ def carte_kpi(col, code_kpi: str, titre: str, valeur: str, detail: str, statut: 
     badge_type = "AVANCÉ" if "AVANCÉ" in fiche["type"] else "RETARDÉ"
     with col:
         st.markdown(
-            f"""<div style="border:1px solid #CBD5E1;border-left:6px solid {c};border-radius:8px;padding:10px 14px;background:#FFFFFF;margin-bottom:4px">
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:{GREY}">
+            f"""<div style="border:1px solid #CBD5E1;border-left:6px solid {c};border-radius:8px;padding:10px 12px;background:#FFFFFF;margin-bottom:4px;overflow:hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;font-size:11px;color:{GREY}">
                 <span><b>{code_kpi}</b> · {fiche['perspective']}</span>
-                <span style="background:#F1F5F9;padding:1px 6px;border-radius:4px;font-weight:600">{badge_type}</span>
+                <span style="background:#F1F5F9;padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap">{badge_type}</span>
             </div>
-            <div style="font-size:13.5px;font-weight:600;color:#334155;margin-top:2px">{titre}</div>
-            <div style="font-size:27px;font-weight:800;color:{NAVY};margin:3px 0">{valeur}</div>
-            <div style="font-size:12px;color:#475569">{detail}</div>
+            <div style="font-size:13px;font-weight:600;color:#334155;margin-top:3px">{titre}</div>
+            <div style="font-size:25px;font-weight:800;color:{NAVY};margin:3px 0">{valeur}</div>
+            <div style="font-size:11.5px;color:#475569">{detail}</div>
             <div style="font-size:12px;font-weight:700;color:{c};margin-top:3px">● {statut}</div>
             </div>""",
             unsafe_allow_html=True,

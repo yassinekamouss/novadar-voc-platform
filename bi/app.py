@@ -297,7 +297,12 @@ def page_tactique(cle_role: str):
         labels={"taux_retour": "Taux de retour (%)", "produit": "", "taux_defaut": "Défaut (%)"},
     )
     fig_p.update_traces(texttemplate="%{text:.1f} %", textposition="outside")
-    fig_p.update_layout(height=370, margin=dict(t=48, r=40), coloraxis_showscale=False)
+    fig_p.update_layout(
+        height=370,
+        xaxis_range=[0, max(27.0, float(top_prod["taux_retour"].max() or 10) + 5.5)],
+        margin=dict(t=48, r=30),
+        coloraxis_showscale=False,
+    )
     c1.plotly_chart(fig_p, use_container_width=True)
 
     fourn = requete_bi(
@@ -318,7 +323,7 @@ def page_tactique(cle_role: str):
         text=[fmt_fr(v, 1, " %") for v in fourn["taux_retour"]],
         textposition="outside",
     ))
-    fig_f.add_hline(y=5.5, line_dash="dash", line_color=GREEN, annotation_text="Cible 5,5 %")
+    fig_f.add_hline(y=5.5, line_dash="dash", line_color=GREEN, annotation_text="Cible 5,5 %", annotation_position="top right")
     fig_f.update_layout(
         title=f"Taux de retour {annee_sel} par fournisseur actif à la vente (SCD Type 2)",
         yaxis_title="Taux de retour (%)", yaxis_range=[0, max(26, float(fourn["taux_retour"].max() or 10) + 4)],
