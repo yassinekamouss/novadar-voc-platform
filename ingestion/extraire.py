@@ -41,9 +41,12 @@ load_dotenv()
 SRC = os.environ.get('VOC_SOURCES', 'data/sources')
 BRONZE = os.environ.get('VOC_BRONZE', 'data/bronze')
 DSN = os.environ.get('VOC_DSN', 'host=localhost port=5432 dbname=novadar user=voc_admin password=voc_pipeline_dev')
-VERSION = subprocess.run(
-    ['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True
-).stdout.strip() or 'dev'
+try:
+    VERSION = subprocess.run(
+        ['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True
+    ).stdout.strip() or 'dev'
+except Exception:
+    VERSION = os.environ.get('VOC_CODE_VERSION', 'airflow')
 
 
 class ControleBloquant(Exception):
