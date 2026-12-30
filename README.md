@@ -69,7 +69,19 @@ flowchart TB
 
 ---
 
-## 3. Choix d'Ingénierie, Microservices & Quality Gates
+## 3. Aperçu Visuel de la Plateforme
+
+| Tableau de bord Stratégique (BSC) | Assistant BI Conversationnel (Gemini + ReAct) |
+|---|---|
+| ![Tableau de bord Stratégique BSC](rapport/images/tdb_strategique_bsc.png) | ![Assistant BI Conversationnel](rapport/images/assistant_reponse_causes.png) |
+
+| Lignage Complet `dbt Core` (49 modèles) | Orchestration Nocturne Apache Airflow |
+|---|---|
+| ![Lignage dbt Core](rapport/images/dbt_lignage.png) | ![DAG Apache Airflow](rapport/images/airflow_dag_success.png) |
+
+---
+
+## 4. Choix d'Ingénierie, Microservices & Quality Gates
 
 ### Architecture DevOps Découplée
 * **Images multi-stage non-root dédiées** (`USER novadar`, `HEALTHCHECK` natifs) :
@@ -93,12 +105,16 @@ flowchart TB
 
 ---
 
-## 4. Démarrage Rapide (Docker Compose)
+## 5. Démarrage Rapide (Docker Compose)
 
-### 1. Configuration des secrets
+### 1. Configuration des secrets & construction des images
 ```bash
 cp .env.example .env
 # Renseigner GEMINI_API_KEY dans .env (strictement ignoré par Git)
+
+# Construire l'image pipeline/tests et les images microservices découplées
+docker build -t novadar-voc-app:latest .
+docker compose build
 ```
 
 ### 2. Démarrage de la base et construction complète
@@ -148,9 +164,9 @@ docker compose up -d nlp-api bi-assistant
 
 ---
 
-## 5. Organisation du Dépôt
+## 6. Organisation du Dépôt
 
-* `rapport/rapport_novadar.tex` : Rapport académique complet prêt à compiler en LaTeX.
+* `rapport/rapport_novadar.tex` & `rapport/images/` : Rapport académique complet prêt à compiler en LaTeX et 8 captures réelles de la plateforme.
 * `docs/` : Dossiers techniques détaillés ([gouvernance_et_kpi.md](docs/gouvernance_et_kpi.md), [modelisation_kimball.md](docs/modelisation_kimball.md), [architecture.md](docs/architecture.md), [catalogue_olap.md](docs/catalogue_olap.md), [fiche_modele_nlp.md](docs/fiche_modele_nlp.md), [note_direction_generale.md](docs/note_direction_generale.md), galerie HTML des 40 questions).
 * `ingestion/` & `orchestrer.py` & `airflow/dags/` : Extraction contrôlée, archive Bronze Parquet, publication atomique Bleu/Vert et DAG Airflow.
 * `dwh/` : Projet `dbt Core` (`argent`, `or`, `semantique`, macros, seeds et 48 tests).

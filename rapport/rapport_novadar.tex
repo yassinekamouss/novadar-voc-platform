@@ -1,4 +1,4 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 
 % ==============================================================================
 % PACKAGES
@@ -6,15 +6,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage{charter}                 % Bitstream Charter
+\usepackage{lmodern}                 % Police académique fine et professionnelle
 \usepackage[final,tracking=true]{microtype}
 \usepackage{geometry}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}           % Support \rowcolor pour les tableaux
 \usepackage{tikz}
 \usepackage{graphicx}
-\usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{longtable}
 \usepackage{array}
 \usepackage{float}
 \usepackage{caption}
@@ -22,30 +20,43 @@
 \usepackage{listings}
 \usepackage{amsmath}
 \usepackage{enumitem}
+\usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 
 % ==============================================================================
-% PAGE CONFIGURATION
+% CONFIGURATION DE LA PAGE
 % ==============================================================================
-\geometry{top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm}
+\geometry{top=2.2cm, bottom=2.2cm, left=2.2cm, right=2.2cm}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{0.5em}
+\renewcommand{\arraystretch}{1.28}   % Aération verticale dans les tableaux
+\setlength{\arrayrulewidth}{0.4pt}   % Bordures fines et nettes
 
 % ==============================================================================
-% STYLES (Sobriété académique, dominantes noir et gris)
+% PALETTE & STYLES (Sobriété académique noir / blanc / gris)
 % ==============================================================================
 \definecolor{graytext}{HTML}{333333}
-\definecolor{lightgray}{HTML}{F5F5F5}
-\definecolor{rulegray}{HTML}{CCCCCC}
+\definecolor{lightgray}{HTML}{F2F2F2}
+\definecolor{rulegray}{HTML}{B0B0B0}
 
-\newcommand{\caps}[1]{\textls[80]{\scshape #1}}
-\newcommand{\etiquette}[1]{{\footnotesize\color{graytext}\textls[140]{\MakeUppercase{#1}}}}
+\newcommand{\caps}[1]{\textls[60]{\scshape #1}}
+\newcommand{\etiquette}[1]{{\footnotesize\color{graytext}\textls[120]{\MakeUppercase{#1}}}}
+
+% Style des titres de section (sobre, fin, sans gras excessif)
+\titleformat{\section}
+  {\Large\normalfont\bfseries\color{black}}
+  {\thesection.}{0.6em}{}
+  [\vspace{-0.4em}\rule{\textwidth}{0.5pt}]
+
+\titleformat{\subsection}
+  {\large\normalfont\bfseries\color{graytext}}
+  {\thesubsection}{0.6em}{}
 
 \captionsetup{
     font=small,
     labelfont=bf,
     labelsep=period,
-    margin=0.5cm
+    margin=0.4cm
 }
 
 \lstset{
@@ -70,6 +81,9 @@
 \fancyfoot[C]{\footnotesize\color{graytext} \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
+
+% Colonnes tabularx alignées à gauche
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
 
@@ -158,9 +172,9 @@
 \end{titlepage}
 
 % ==============================================================================
-% RÉSUMÉ EXÉCUTIF & TABLE DES MATIÈRES
+% RÉSUMÉ EXÉCUTIF
 % ==============================================================================
-\newpage
+\clearpage
 \section*{Résumé exécutif}
 \addcontentsline{toc}{section}{Résumé exécutif}
 
@@ -168,19 +182,23 @@ Ce rapport présente la conception, l'implémentation et la validation de bout e
 
 Face au constat posé par la Directrice Générale en janvier 2026 --- une hausse du taux de retour de $5{,}2~\%$ à $6{,}8~\%$, un recul du \textit{Net Promoter Score} (NPS) de $39{,}9$ à $36{,}6$, et une baisse de la note moyenne du petit électroménager de $3{,}78$ à $3{,}56$ sur $5$ --- le système suit rigoureusement le cycle de vie dimensionnel de Kimball et l'architecture décisionnelle en sept couches :
 
-\begin{itemize}[noitemsep]
+\begin{itemize}[itemsep=0.3em]
     \item \textbf{Gouvernance et qualité (Lot 1)} : matrice de $14$ besoins analytiques, $8$ fiches KPI structurées selon le \textit{Balanced Scorecard}, résolution d'entités MDM ($700$ doublons clients fusionnés sur $52\,700$ fiches) et conformité à la loi marocaine n° 09-08 par pseudonymisation et masquage des données personnelles dans les textes libres.
     \item \textbf{Entrepôt en constellation et ELT atomique (Lots 2 et 3)} : $9$ dimensions (dont deux historisées en SCD Type 2 à clés déterministes stables), $7$ tables de faits, une table de pont pondérée anti-double-comptage (\texttt{pont\_verbatim\_theme}), un pipeline incrémental idempotent traitant les quatre incidents de début 2026, et une bascule de publication atomique Bleu/Vert sous PostgreSQL~16 et \texttt{dbt Core} ($49$ modèles, $48$ tests).
     \item \textbf{Analyses OLAP et restitution BI (Lots 4 et 5)} : diagnostic en six opérations et \textit{drill-across} démontrant les deux causes racines (gamme \textit{Vitalis} sous le fournisseur \texttt{F07} pour $61~\%$ de l'effet taux pur, et dégradation logistique de \textit{SahelLog} dans le Sud à $70{,}9~\%$ de livraisons à temps), restitués à travers une couche sémantique unique et trois tableaux de bord \textbf{Streamlit} avec sécurité régionale PostgreSQL.
     \item \textbf{Intelligence textuelle et assistant supervisé (Lots 6 et 7)} : classifieur multi-label calibré ($F_1$ macro $= 0{,}9303$) servi par \textbf{FastAPI} en moins de $200\text{ ms}$, surveillance de dérive par indice PSI détectant la rupture d'outil du $02/02/2026$, et agent \textbf{ReAct} propulsé par \textbf{Gemini} (\texttt{gemini-3.5-flash-lite}), encadré par un compilateur \textbf{Pydantic} en lecture seule et un contrôleur automatique vérifiant chaque chiffre et citation ($39/40$ au banc d'évaluation, $51/51$ tests \texttt{pytest}).
 \end{itemize}
 
+% ==============================================================================
+% TABLE DES MATIÈRES
+% ==============================================================================
+\clearpage
 \tableofcontents
-\newpage
 
 % ==============================================================================
 % 1. CONTEXTE, BESOINS DÉCISIONNELS ET GOUVERNANCE (LOT 1)
 % ==============================================================================
+\clearpage
 \section{Contexte, besoins décisionnels et gouvernance (Lot 1)}
 
 \subsection{Problématique métier et démarche SID}
@@ -198,26 +216,40 @@ La question stratégique est déclinée en $14$ questions analytiques couvrant l
 \centering
 \caption{Extrait structuré de la matrice des besoins analytiques (14 questions couvertes)}
 \label{tab:matrice_besoins}
-\small
-\begin{tabularx}{\textwidth}{@{}llXXX@{}}
-\toprule
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|L|L|L|}
+\hline
+\rowcolor{lightgray}
 \textbf{ID} & \textbf{Décideur} & \textbf{Question analytique} & \textbf{Mesures clés} & \textbf{Grain \& Axes} \\
-\midrule
+\hline
 Q01 & Directrice Générale & Évolution du taux de retour et coût des remboursements vs cible ($<5{,}5~\%$) & Taux de retour (\%), Remboursements (DH) & Ligne vente / Mois, Catégorie \\
+\hline
 Q02 & Chefs de catégorie & Produits ($\ge 200$ ventes) aux plus forts taux de retour et de défaut & Taux de retour (\%), Taux défaut (\%) & Produit / SKU, Mois \\
+\hline
 Q03 & Achats \& Qualité & Taux de retour par fournisseur actif à la date d'achat & Taux de retour SCD 2 (\%) & Fournisseur (SCD 2), Année \\
+\hline
 Q04 & Responsable Qualité & Date de rupture et répartition par motif de retour & Unités retournées & Motif $\times$ Mois, Catégorie \\
+\hline
 Q05 & DG \& Qualité & Unités Vitalis F07 retournées DEF vs unités encore en circulation & Unités DEF, Unités actives & Commande, Produit, Région \\
+\hline
 Q06 & Directeur Logistique & Respect des délais promis (OTD) et casse par transporteur/région & OTD (\%), Colis endommagés (\%) & Colis / Transporteur, Région \\
+\hline
 Q07 & Directrice CX & Évolution du NPS par région, canal et segment de fidélité & NPS, \% Promoteurs/Détracteurs & Réponse / Région, Canal, SCD 2 \\
+\hline
 Q08 & DG \& CX & Corrélation retards Sud / achats Vitalis F07 avec la chute du NPS & OTD (\%), Casse (\%), NPS & Commande / Transporteur, Cohorte \\
+\hline
 Q09 & Chefs de catégorie & Note moyenne sur $5$ après harmonisation des plateformes & Note (/5), Volume d'avis & Avis / Catégorie, Source, Mois \\
+\hline
 Q10 & Directrice CX & Répartition sans double comptage des avis négatifs par thème & Poids pondéré, Part (\%) & Verbatim $\times$ Thème (Pont) \\
+\hline
 Q11 & Qualité \& SAV & Produits dont les avis « panne » progressent sur 4 sem. glissantes & Part panne 4 sem. (\%) & Produit, Semaine ISO \\
+\hline
 Q12 & Resp. Service Client & Pression de contact, délai médian de résolution et CSAT & Tickets / 100 cmd, Médiane (h) & Ticket / Catégorie, Canal SAV \\
+\hline
 Q13 & Directrice Générale & Part de la hausse ($+2\,087$ unités) due au volume vs au taux & Effet volume, Effet taux & Groupe produit, Période \\
+\hline
 Q14 & Comité de Direction & Allocation optimale de l'enveloppe de $1{,}5\text{ MDH}$ & Coût (DH), Effet estimé & Action catalogue ($A_1$--$A_7$) \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -228,20 +260,28 @@ Les indicateurs sont répartis selon les quatre perspectives du \textit{Balanced
 \centering
 \caption{Catalogue des 8 KPI certifiés de la couche sémantique}
 \label{tab:kpi}
-\small
-\begin{tabularx}{\textwidth}{@{}llllll@{}}
-\toprule
-\textbf{Code} & \textbf{KPI (Type)} & \textbf{Perspective BSC} & \textbf{Formule sémantique unique} & \textbf{Cible} & \textbf{Seuil alerte} \\
-\midrule
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|L|l|L|l|l|}
+\hline
+\rowcolor{lightgray}
+\textbf{Code} & \textbf{KPI (Type)} & \textbf{Perspective BSC} & \textbf{Formule sémantique unique} & \textbf{Cible} & \textbf{Alerte} \\
+\hline
 KPI-01 & Taux de retour (Retardé) & Processus & $\sum \text{retours}_{\text{date vente}} \div \sum \text{ventes}$ & $< 5{,}5~\%$ & $> 6{,}0~\%$ \\
+\hline
 KPI-02 & NPS (Retardé) & Clients & $(\sum \text{prom.} - \sum \text{détr.}) \div \sum \text{rép.} \times 100$ & $> 40{,}0$ & $< 35{,}0$ \\
+\hline
 KPI-03 & Note moyenne avis (Retardé) & Clients & $\sum (\text{note} \times 5 / \text{échelle}) \div \sum \text{avis}$ & $\ge 3{,}80$ & $< 3{,}60$ \\
+\hline
 KPI-04 & Remboursements (Retardé) & Financière & $\sum \text{montant\_rembourse\_dh}$ & $< 4{,}5~\%$ CA & $> 5{,}0~\%$ CA \\
+\hline
 KPI-05 & Délai médian SAV (Retardé) & Processus & $\text{PERCENTILE\_CONT}(0{,}5)(\text{clôture}-\text{ouv.})$ & $\le 34{,}0\text{ h}$ & $> 42{,}0\text{ h}$ \\
+\hline
 KPI-06 & OTD hebdo (\textbf{Avancé}) & Processus & $\sum \text{à temps} \div \sum \text{livrés} \times 100$ & $\ge 92{,}0~\%$ & $< 90{,}0~\%$ \\
+\hline
 KPI-07 & Part « Panne » 4 sem. (\textbf{Avancé}) & Apprentissage & $\sum_{\text{4s}} \text{poids}_{\text{PANNE}} \div \sum_{\text{4s}} \text{avis textuels}$ & $< 4{,}0~\%$ & $\ge 6{,}0~\%$ \\
+\hline
 KPI-08 & Tickets / 100 cmd (\textbf{Avancé}) & Apprentissage & $\text{nb\_tickets} \div \text{nb\_commandes} \times 100$ & $\le 8{,}0$ & $> 9{,}0$ \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -259,6 +299,7 @@ Les rôles sont répartis entre le \textbf{Data Owner} (Directrice CX / Chef de 
 % ==============================================================================
 % 2. MODÉLISATION DIMENSIONNELLE DE L'ENTREPÔT (LOT 2)
 % ==============================================================================
+\clearpage
 \section{Analyse et modélisation dimensionnelle de l'entrepôt (Lot 2)}
 
 \subsection{Architecture en constellation et typologie des faits}
@@ -268,19 +309,26 @@ Les six processus métier couvrant des granularités et des cycles de vie hété
 \centering
 \caption{Fiches de synthèse des 7 tables de faits de l'entrepôt (\texttt{or})}
 \label{tab:faits}
-\small
-\begin{tabularx}{\textwidth}{@{}llXX@{}}
-\toprule
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|L|L|}
+\hline
+\rowcolor{lightgray}
 \textbf{Table de faits} & \textbf{Type} & \textbf{Granularité déclarée} & \textbf{Mesures additives (composantes)} \\
-\midrule
+\hline
 \texttt{fait\_vente} & Transactionnelle & 1 ligne par ligne de commande & \texttt{quantite\_vendue}, \texttt{montant\_brut/remise/net\_dh} \\
+\hline
 \texttt{fait\_retour} & Transactionnelle & 1 ligne par retour déclaré & \texttt{quantite\_retournee}, \texttt{qte\_defaut}, \texttt{montant\_rembourse\_dh} \\
+\hline
 \texttt{fait\_livraison} & Instantané cumulatif & 1 ligne par commande expédiée & \texttt{nb\_colis}, \texttt{est\_livre}, \texttt{est\_livre\_a\_temps}, \texttt{est\_endommage} \\
+\hline
 \texttt{fait\_avis} & Transactionnelle & 1 ligne par avis dédoublonné & \texttt{nb\_avis}, \texttt{note\_sur\_5} (sommée), \texttt{est\_avis\_negatif} \\
+\hline
 \texttt{fait\_reponse\_nps} & Transactionnelle & 1 ligne par réponse NPS & \texttt{nb\_reponses}, \texttt{est\_promoteur}, \texttt{est\_passif}, \texttt{est\_detracteur} \\
+\hline
 \texttt{fait\_ticket} & Instantané cumulatif & 1 ligne par ticket SAV & \texttt{nb\_tickets}, \texttt{est\_cloture}, \texttt{est\_satisfait\_csat} \\
+\hline
 \texttt{fait\_satisfaction\_produit\_mois} & Instantané périodique & 1 ligne par produit $\times$ mois & Totaux mensuels pré-agrégés (ventes, retours, avis) \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -307,6 +355,7 @@ Un même verbatim client pouvant exprimer plusieurs motifs d'insatisfaction, \te
 % ==============================================================================
 % 3. PIPELINE ELT, QUALITÉ ET ORCHESTRATION (LOT 3)
 % ==============================================================================
+\clearpage
 \section{Construction, alimentation ELT et orchestration (Lot 3)}
 
 \subsection{Extraction contrôlée, zone Bronze et couche Argent}
@@ -341,6 +390,7 @@ Le DAG Apache Airflow \texttt{novadar\_voix\_du\_client\_nocturne} (\texttt{airf
 % ==============================================================================
 % 4. ANALYSES OLAP ET DIAGNOSTIC CAUSAL (LOT 4)
 % ==============================================================================
+\clearpage
 \section{Cubes et analyses OLAP (Lot 4)}
 
 \subsection{Architecture ROLAP et définition des trois cubes}
@@ -364,6 +414,7 @@ Enfin, la décomposition arithmétique de l'écart des retours (analyse \texttt{
 % ==============================================================================
 % 5. COUCHE SÉMANTIQUE, SÉCURITÉ ET RESTITUTION BI (LOT 5)
 % ==============================================================================
+\clearpage
 \section{Couche sémantique, sécurité RBAC et tableaux de bord (Lot 5)}
 
 \subsection{Sécurité au niveau des lignes dans PostgreSQL et architecture conteneurisée}
@@ -403,6 +454,7 @@ L'application unifiée (\texttt{bi/app.py}) décline les indicateurs sur trois h
 % ==============================================================================
 % 6. INTELLIGENCE TEXTUELLE ET MLOPS EN PRODUCTION (LOT 6)
 % ==============================================================================
+\clearpage
 \section{Intelligence textuelle en production et MLOps (Lot 6)}
 
 \subsection{Comparaison d'approches, calibration et audit d'annotations}
@@ -429,6 +481,7 @@ La surveillance hebdomadaire par indice \textbf{PSI} (\texttt{ml/derive.py}, seu
 % ==============================================================================
 % 7. ASSISTANT BI CONVERSATIONNEL ET AGENT SUPERVISÉ (LOT 7)
 % ==============================================================================
+\clearpage
 \section{Assistant BI conversationnel et agent supervisé (Lot 7)}
 
 \subsection{Interprétation Pydantic, graphiques à la volée et boucle ReAct}
@@ -451,6 +504,7 @@ Sur le jeu d'évaluation de $40$ questions (incluant $5$ tentatives d'injection,
 % ==============================================================================
 % 8. NOTE DE DÉCISION, VALIDATION GLOBALE ET PERSPECTIVES
 % ==============================================================================
+\clearpage
 \section{Synthèse des tests, note de décision et perspectives}
 
 \subsection{Bilan des vérifications automatisées (Quality Gates)}

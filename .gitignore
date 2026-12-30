@@ -21,6 +21,7 @@ __pycache__/
 dwh/target/
 dwh/dbt_packages/
 dwh/logs/
+dwh/.user.yml
 
 # MLflow tracking DB & model binary artifacts
 ml/mlflow.db
