@@ -33,3 +33,16 @@ mlruns/
 Thumbs.db
 .vscode/
 .idea/
+
+# LaTeX build artifacts
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.lof
+rapport/*.lot
+rapport/*.fls
+rapport/*.fdb_latexmk
+rapport/*.synctex.gz
+rapport/*.pdf
+

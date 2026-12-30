@@ -1,0 +1,487 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==============================================================================
+% PACKAGES
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{charter}                 % Bitstream Charter
+\usepackage[final,tracking=true]{microtype}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% PAGE CONFIGURATION
+% ==============================================================================
+\geometry{top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% ==============================================================================
+% STYLES (Sobriété académique, dominantes noir et gris)
+% ==============================================================================
+\definecolor{graytext}{HTML}{333333}
+\definecolor{lightgray}{HTML}{F5F5F5}
+\definecolor{rulegray}{HTML}{CCCCCC}
+
+\newcommand{\caps}[1]{\textls[80]{\scshape #1}}
+\newcommand{\etiquette}[1]{{\footnotesize\color{graytext}\textls[140]{\MakeUppercase{#1}}}}
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=period,
+    margin=0.5cm
+}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{lightgray},
+    frame=single,
+    rulecolor=\color{rulegray},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    xleftmargin=0.3cm,
+    xrightmargin=0.3cm,
+    aboveskip=0.6em,
+    belowskip=0.6em
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{graytext} \caps{Voix du Client -- NovaDar}}
+\fancyhead[R]{\footnotesize\color{graytext} Rapport de Projet SID \& IA}
+\fancyfoot[C]{\footnotesize\color{graytext} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE DE GARDE (Référence officielle)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+% LIGNE DU HAUT
+\begin{tikzpicture}[remember picture,overlay]
+    \fill[black] (current page.north west)
+        rectangle ([yshift=-4pt]current page.north east);
+\end{tikzpicture}
+
+% EN-TÊTE
+\vspace*{0.5cm}
+\begin{center}
+    {\Large \caps{Université Abdelmalek Essaâdi}}
+
+    \vspace{0.2cm}
+    {\normalsize Faculté des Sciences et Techniques de Tanger}
+
+    \vspace{0.2cm}
+    {\small\itshape Cycle Ingénieur -- Filière LSI 3}
+
+    \vspace{0.7cm}
+    \etiquette{Projet de Systèmes Décisionnels \& Intelligence Artificielle}
+\end{center}
+
+\vspace{0.3cm}
+\rule{\textwidth}{0.8pt}
+
+% TITRE
+\vspace*{4.5cm}
+\begin{center}
+    \etiquette{Projet académique}
+
+    \vspace{0.8cm}
+    {\fontsize{32}{38}\selectfont \textls[60]{VOIX DU CLIENT}}
+
+    \vspace{0.45cm}
+    {\fontsize{22}{27}\selectfont\itshape NovaDar}
+
+    \vspace{0.8cm}
+    \rule{3.2cm}{0.6pt}
+
+    \vspace{0.9cm}
+    {\large Conception et déploiement d'un système décisionnel complet}
+
+    \vspace{0.2cm}
+    {\large et d'un assistant BI conversationnel}
+\end{center}
+
+% AUTEURS ET ENCADRANT
+\vfill
+\rule{\textwidth}{0.5pt}
+
+\vspace{0.7cm}
+\begin{minipage}[t]{0.47\textwidth}
+    \etiquette{Réalisé par}
+
+    \vspace{0.35cm}
+    {\large Yassine \caps{Kamouss}}
+
+    \vspace{0.12cm}
+    {\large Yahya \caps{Ahmane}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \raggedleft
+    \etiquette{Encadré par}
+
+    \vspace{0.35cm}
+    {\large Pr. Abdelhadi \caps{Fennan}}
+\end{minipage}
+
+\vspace{1.5cm}
+\begin{center}
+    \etiquette{Année universitaire}\quad{\large 2026--2027}
+\end{center}
+
+\vspace{0.3cm}
+\rule{\textwidth}{0.5pt}
+
+\end{titlepage}
+
+% ==============================================================================
+% RÉSUMÉ EXÉCUTIF & TABLE DES MATIÈRES
+% ==============================================================================
+\newpage
+\section*{Résumé exécutif}
+\addcontentsline{toc}{section}{Résumé exécutif}
+
+Ce rapport présente la conception, l'implémentation et la validation de bout en bout du système décisionnel intelligent \textbf{« Voix du Client »} de l'enseigne omnicanale fictive \textbf{NovaDar} (site web, application mobile et six magasins physiques répartis sur cinq régions), couvrant les extractions opérationnelles du $1^{\text{er}}$ janvier 2022 au 28 février 2026.
+
+Face au constat posé par la Directrice Générale en janvier 2026 --- une hausse du taux de retour de $5{,}2~\%$ à $6{,}8~\%$, un recul du \textit{Net Promoter Score} (NPS) de $39{,}9$ à $36{,}6$, et une baisse de la note moyenne du petit électroménager de $3{,}78$ à $3{,}56$ sur $5$ --- le système suit rigoureusement le cycle de vie dimensionnel de Kimball et l'architecture décisionnelle en sept couches :
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Gouvernance et qualité (Lot 1)} : matrice de $14$ besoins analytiques, $8$ fiches KPI structurées selon le \textit{Balanced Scorecard}, résolution d'entités MDM ($700$ doublons clients fusionnés sur $52\,700$ fiches) et conformité à la loi marocaine n° 09-08 par pseudonymisation et masquage des données personnelles dans les textes libres.
+    \item \textbf{Entrepôt en constellation et ELT atomique (Lots 2 et 3)} : $9$ dimensions (dont deux historisées en SCD Type 2 à clés déterministes stables), $7$ tables de faits, une table de pont pondérée anti-double-comptage (\texttt{pont\_verbatim\_theme}), un pipeline incrémental idempotent traitant les quatre incidents de début 2026, et une bascule de publication atomique Bleu/Vert sous PostgreSQL~16 et \texttt{dbt Core} ($49$ modèles, $48$ tests).
+    \item \textbf{Analyses OLAP et restitution BI (Lots 4 et 5)} : diagnostic en six opérations et \textit{drill-across} démontrant les deux causes racines (gamme \textit{Vitalis} sous le fournisseur \texttt{F07} pour $61~\%$ de l'effet taux pur, et dégradation logistique de \textit{SahelLog} dans le Sud à $70{,}9~\%$ de livraisons à temps), restitués à travers une couche sémantique unique et trois tableaux de bord \textbf{Streamlit} avec sécurité régionale PostgreSQL.
+    \item \textbf{Intelligence textuelle et assistant supervisé (Lots 6 et 7)} : classifieur multi-label calibré ($F_1$ macro $= 0{,}9303$) servi par \textbf{FastAPI} en moins de $200\text{ ms}$, surveillance de dérive par indice PSI détectant la rupture d'outil du $02/02/2026$, et agent \textbf{ReAct} propulsé par \textbf{Gemini} (\texttt{gemini-3.5-flash-lite}), encadré par un compilateur \textbf{Pydantic} en lecture seule et un contrôleur automatique vérifiant chaque chiffre et citation ($39/40$ au banc d'évaluation, $51/51$ tests \texttt{pytest}).
+\end{itemize}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% 1. CONTEXTE, BESOINS DÉCISIONNELS ET GOUVERNANCE (LOT 1)
+% ==============================================================================
+\section{Contexte, besoins décisionnels et gouvernance (Lot 1)}
+
+\subsection{Problématique métier et démarche SID}
+Lors du comité de direction de janvier 2026, la Directrice Générale formule la question décisionnelle suivante :
+\begin{quote}\itshape
+« En 2025, notre taux de retour est passé de $5{,}2~\%$ à $6{,}8~\%$ des unités vendues, notre NPS a reculé de $40$ à $37$, et la note moyenne des avis du petit électroménager est tombée de $3{,}78$ à $3{,}56$ sur $5$. Que se passe-t-il ? Sur quelles causes faut-il agir en priorité, et quelle part de notre budget qualité 2026 de $1{,}5\text{ MDH}$ faut-il engager ? »
+\end{quote}
+
+Conformément aux trois règles fondatrices de la démarche SID du cours --- \textit{le besoin pilote le modèle}, \textit{le grain se déclare avant tout le reste}, et \textit{une définition, un calcul, une source} --- aucune table n'est chargée ni aucun modèle de langage interrogé avant d'avoir formalisé les décisions, les décideurs et les indicateurs clés.
+
+\subsection{Matrice des besoins analytiques}
+La question stratégique est déclinée en $14$ questions analytiques couvrant l'ensemble des processus opérationnels (ventes, retours, livraisons, avis, enquêtes NPS, tickets SAV) et le chiffrage des actions correctives.
+
+\begin{table}[H]
+\centering
+\caption{Extrait structuré de la matrice des besoins analytiques (14 questions couvertes)}
+\label{tab:matrice_besoins}
+\small
+\begin{tabularx}{\textwidth}{@{}llXXX@{}}
+\toprule
+\textbf{ID} & \textbf{Décideur} & \textbf{Question analytique} & \textbf{Mesures clés} & \textbf{Grain \& Axes} \\
+\midrule
+Q01 & Directrice Générale & Évolution du taux de retour et coût des remboursements vs cible ($<5{,}5~\%$) & Taux de retour (\%), Remboursements (DH) & Ligne vente / Mois, Catégorie \\
+Q02 & Chefs de catégorie & Produits ($\ge 200$ ventes) aux plus forts taux de retour et de défaut & Taux de retour (\%), Taux défaut (\%) & Produit / SKU, Mois \\
+Q03 & Achats \& Qualité & Taux de retour par fournisseur actif à la date d'achat & Taux de retour SCD 2 (\%) & Fournisseur (SCD 2), Année \\
+Q04 & Responsable Qualité & Date de rupture et répartition par motif de retour & Unités retournées & Motif $\times$ Mois, Catégorie \\
+Q05 & DG \& Qualité & Unités Vitalis F07 retournées DEF vs unités encore en circulation & Unités DEF, Unités actives & Commande, Produit, Région \\
+Q06 & Directeur Logistique & Respect des délais promis (OTD) et casse par transporteur/région & OTD (\%), Colis endommagés (\%) & Colis / Transporteur, Région \\
+Q07 & Directrice CX & Évolution du NPS par région, canal et segment de fidélité & NPS, \% Promoteurs/Détracteurs & Réponse / Région, Canal, SCD 2 \\
+Q08 & DG \& CX & Corrélation retards Sud / achats Vitalis F07 avec la chute du NPS & OTD (\%), Casse (\%), NPS & Commande / Transporteur, Cohorte \\
+Q09 & Chefs de catégorie & Note moyenne sur $5$ après harmonisation des plateformes & Note (/5), Volume d'avis & Avis / Catégorie, Source, Mois \\
+Q10 & Directrice CX & Répartition sans double comptage des avis négatifs par thème & Poids pondéré, Part (\%) & Verbatim $\times$ Thème (Pont) \\
+Q11 & Qualité \& SAV & Produits dont les avis « panne » progressent sur 4 sem. glissantes & Part panne 4 sem. (\%) & Produit, Semaine ISO \\
+Q12 & Resp. Service Client & Pression de contact, délai médian de résolution et CSAT & Tickets / 100 cmd, Médiane (h) & Ticket / Catégorie, Canal SAV \\
+Q13 & Directrice Générale & Part de la hausse ($+2\,087$ unités) due au volume vs au taux & Effet volume, Effet taux & Groupe produit, Période \\
+Q14 & Comité de Direction & Allocation optimale de l'enveloppe de $1{,}5\text{ MDH}$ & Coût (DH), Effet estimé & Action catalogue ($A_1$--$A_7$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Fiches des 8 indicateurs clés de performance (KPI)}
+Les indicateurs sont répartis selon les quatre perspectives du \textit{Balanced Scorecard} (BSC) et distinguent les indicateurs retardés (\textit{lagging}) des indicateurs avancés (\textit{leading}), indispensables à l'alerte précoce.
+
+\begin{table}[H]
+\centering
+\caption{Catalogue des 8 KPI certifiés de la couche sémantique}
+\label{tab:kpi}
+\small
+\begin{tabularx}{\textwidth}{@{}llllll@{}}
+\toprule
+\textbf{Code} & \textbf{KPI (Type)} & \textbf{Perspective BSC} & \textbf{Formule sémantique unique} & \textbf{Cible} & \textbf{Seuil alerte} \\
+\midrule
+KPI-01 & Taux de retour (Retardé) & Processus & $\sum \text{retours}_{\text{date vente}} \div \sum \text{ventes}$ & $< 5{,}5~\%$ & $> 6{,}0~\%$ \\
+KPI-02 & NPS (Retardé) & Clients & $(\sum \text{prom.} - \sum \text{détr.}) \div \sum \text{rép.} \times 100$ & $> 40{,}0$ & $< 35{,}0$ \\
+KPI-03 & Note moyenne avis (Retardé) & Clients & $\sum (\text{note} \times 5 / \text{échelle}) \div \sum \text{avis}$ & $\ge 3{,}80$ & $< 3{,}60$ \\
+KPI-04 & Remboursements (Retardé) & Financière & $\sum \text{montant\_rembourse\_dh}$ & $< 4{,}5~\%$ CA & $> 5{,}0~\%$ CA \\
+KPI-05 & Délai médian SAV (Retardé) & Processus & $\text{PERCENTILE\_CONT}(0{,}5)(\text{clôture}-\text{ouv.})$ & $\le 34{,}0\text{ h}$ & $> 42{,}0\text{ h}$ \\
+KPI-06 & OTD hebdo (\textbf{Avancé}) & Processus & $\sum \text{à temps} \div \sum \text{livrés} \times 100$ & $\ge 92{,}0~\%$ & $< 90{,}0~\%$ \\
+KPI-07 & Part « Panne » 4 sem. (\textbf{Avancé}) & Apprentissage & $\sum_{\text{4s}} \text{poids}_{\text{PANNE}} \div \sum_{\text{4s}} \text{avis textuels}$ & $< 4{,}0~\%$ & $\ge 6{,}0~\%$ \\
+KPI-08 & Tickets / 100 cmd (\textbf{Avancé}) & Apprentissage & $\text{nb\_tickets} \div \text{nb\_commandes} \times 100$ & $\le 8{,}0$ & $> 9{,}0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Arbitrages du Data Owner, gouvernance et conformité Loi 09-08}
+Quatre définitions clés ont été arrêtées avant toute modélisation :
+\begin{enumerate}[noitemsep]
+    \item \textbf{Rattachement du taux de retour à la date de vente} : évite la distorsion saisonnière du \textit{Black Friday} (achats de fin novembre retournés en décembre) et rattache exactement chaque retour à la version du produit et du fournisseur en vigueur lors de la vente.
+    \item \textbf{Unicité client (MDM)} : rapprochement des $52\,700$ fiches CRM sur l'adresse courriel en minuscules et le téléphone normalisé (\texttt{+212} $\rightarrow$ \texttt{0}), avec conservation de la fiche la plus ancienne et mise en quarantaine des $700$ doublons dans \texttt{argent.anomalies\_clients\_doublons}.
+    \item \textbf{Périmètre d'un avis exploitable} : fusion des $342$ avis soumis en double sur \texttt{(id\_commande, sku, texte)} ; conservation des $139$ avis sans texte pour le calcul de la note moyenne (KPI-03) tout en les excluant du classifieur NLP et de l'index RAG.
+    \item \textbf{Conversion des notes \textit{EchoAvis}} : normalisation en couche argent selon $\text{note\_sur\_5} = \text{note} \times 5 / \text{échelle}$ pour les $475$ avis notés sur $10$ à partir du $02/02/2026$.
+\end{enumerate}
+
+Les rôles sont répartis entre le \textbf{Data Owner} (Directrice CX / Chef de projet : arbitrage des KPI et validation des notes de décision), le \textbf{Data Steward} (Responsable Qualité : instruction des alertes de volume, revue des erreurs d'annotation NLP et surveillance PSI) et le \textbf{Data Custodian} (Ingénieur Data/DevOps : pseudonymisation, masquage et sécurité RBAC). Conformément à la \textbf{loi 09-08}, les noms, prénoms, courriels et téléphones sont supprimés dès la couche or (remplacés par une empreinte SHA-256), et toute mention de numéro marocain ou d'adresse courriel dans les textes libres ($\approx 3~\%$ des avis) est masquée par \texttt{[TÉLÉPHONE]} et \texttt{[COURRIEL]} avant indexation ou appel à l'API Gemini.
+
+% ==============================================================================
+% 2. MODÉLISATION DIMENSIONNELLE DE L'ENTREPÔT (LOT 2)
+% ==============================================================================
+\section{Analyse et modélisation dimensionnelle de l'entrepôt (Lot 2)}
+
+\subsection{Architecture en constellation et typologie des faits}
+Les six processus métier couvrant des granularités et des cycles de vie hétérogènes, l'entrepôt adopte un \textbf{schéma en constellation} organisé autour de trois magasins de données (\textit{Ventes et Retours}, \textit{Livraison}, \textit{Satisfaction}) partageant cinq dimensions conformes (\texttt{dim\_date}, \texttt{dim\_produit}, \texttt{dim\_client}, \texttt{dim\_geographie}, \texttt{dim\_canal}) et quatre dimensions spécifiques (\texttt{dim\_transporteur}, \texttt{dim\_motif\_retour}, \texttt{dim\_theme}, \texttt{dim\_source\_avis}), chacune dotée d'un membre inconnu de clé \texttt{-1}.
+
+\begin{table}[H]
+\centering
+\caption{Fiches de synthèse des 7 tables de faits de l'entrepôt (\texttt{or})}
+\label{tab:faits}
+\small
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\toprule
+\textbf{Table de faits} & \textbf{Type} & \textbf{Granularité déclarée} & \textbf{Mesures additives (composantes)} \\
+\midrule
+\texttt{fait\_vente} & Transactionnelle & 1 ligne par ligne de commande & \texttt{quantite\_vendue}, \texttt{montant\_brut/remise/net\_dh} \\
+\texttt{fait\_retour} & Transactionnelle & 1 ligne par retour déclaré & \texttt{quantite\_retournee}, \texttt{qte\_defaut}, \texttt{montant\_rembourse\_dh} \\
+\texttt{fait\_livraison} & Instantané cumulatif & 1 ligne par commande expédiée & \texttt{nb\_colis}, \texttt{est\_livre}, \texttt{est\_livre\_a\_temps}, \texttt{est\_endommage} \\
+\texttt{fait\_avis} & Transactionnelle & 1 ligne par avis dédoublonné & \texttt{nb\_avis}, \texttt{note\_sur\_5} (sommée), \texttt{est\_avis\_negatif} \\
+\texttt{fait\_reponse\_nps} & Transactionnelle & 1 ligne par réponse NPS & \texttt{nb\_reponses}, \texttt{est\_promoteur}, \texttt{est\_passif}, \texttt{est\_detracteur} \\
+\texttt{fait\_ticket} & Instantané cumulatif & 1 ligne par ticket SAV & \texttt{nb\_tickets}, \texttt{est\_cloture}, \texttt{est\_satisfait\_csat} \\
+\texttt{fait\_satisfaction\_produit\_mois} & Instantané périodique & 1 ligne par produit $\times$ mois & Totaux mensuels pré-agrégés (ventes, retours, avis) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aucun ratio ni score composite non additif (taux de retour, OTD, NPS, note moyenne) n'est stocké pré-agrégé : le NPS est systématiquement recalculé au niveau d'agrégation demandé à partir des compteurs additifs \texttt{est\_promoteur} et \texttt{est\_detracteur}.
+
+\subsection{Historisation SCD Type 2 à clés de substitution stables}
+Deux attributs sont historisés en \textbf{SCD Type 2} : le fournisseur dans \texttt{dim\_produit} et le segment de fidélité annuel dans \texttt{dim\_client}.
+Afin d'éviter les collisions d'un hachage tronqué (observées en phase de recette sur les $120\,000$ versions de \texttt{dim\_client}) et de garantir la stabilité des clés lors des chargements incrémentaux \texttt{MERGE}, les clés de substitution de \texttt{dim\_client} sont calculées de manière déterministe et injective à partir de la clé naturelle et de l'année de début de version :
+\[
+\text{id\_client\_sk} = \text{CAST}(\text{SUBSTR}(\text{id\_client}, 2)\text{ AS INT}) \times 100 + (\text{EXTRACT}(\text{YEAR FROM date\_debut}) \bmod 100)
+\]
+Sur \texttt{dim\_produit}, le transfert de la gamme \textit{Vitalis} de \texttt{F03} vers \texttt{F07} au $01/03/2025$ crée deux versions contiguës sans chevauchement. Le test \texttt{test\_scd2\_rattachement\_fournisseur} confirme que la couche sémantique retrouve exactement les repères du sujet : \textbf{$20{,}9~\%$} de retours pour \texttt{F07} en 2025 ($1\,670 / 7\,993$), et sur le \textit{Blender Vitalis 600}, \textbf{$4{,}7~\%$} sous \texttt{F03} ($311 / 6\,557$) contre \textbf{$22{,}9~\%$} sous \texttt{F07} ($605 / 2\,637$).
+
+\subsection{Table de pont pondérée anti-double-comptage}
+Un même verbatim client pouvant exprimer plusieurs motifs d'insatisfaction, \texttt{or.pont\_verbatim\_theme} associe chaque verbatim classé sur $K_i \ge 1$ thèmes avec un facteur de pondération $w_{i,t} = 1 / K_i$. Ainsi, $\sum_{t} w_{i,t} = 1$ pour chaque avis : en 2025, la somme pondérée des thèmes d'avis négatifs restitue exactement les \textbf{$1\,847$ avis négatifs} commentés (contre $2\,220$ en comptage naïf non pondéré).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/dbt_lignage.png}
+    \caption{Graphe de lignage complet généré par \texttt{dbt docs}, de la couche \texttt{raw} jusqu'aux vues de la couche \texttt{semantique}.}
+    \label{fig:dbt_lignage}
+\end{figure}
+
+% ==============================================================================
+% 3. PIPELINE ELT, QUALITÉ ET ORCHESTRATION (LOT 3)
+% ==============================================================================
+\section{Construction, alimentation ELT et orchestration (Lot 3)}
+
+\subsection{Extraction contrôlée, zone Bronze et couche Argent}
+Le module \texttt{ingestion/extraire.py} extrait en totalité les référentiels et de manière incrémentale par repère (\texttt{audit.etl\_controle}) les flux transactionnels. Chaque fichier validé est archivé au format \textbf{Parquet} daté dans \texttt{data/bronze/} puis copié en masse dans \texttt{raw.*} via PostgreSQL \texttt{COPY}.
+
+La couche \texttt{argent} (\texttt{dbt}) assure la détection automatique des formats CSV français (\texttt{;} et virgule décimale en 2022--2023), le transcodage des anciens codes articles pré-2024, l'harmonisation des $16$ libellés de motifs de retour vers les $5$ codes officiels, l'adaptation du schéma Helpdesk v2, la normalisation des horodatages avec fuseau (\texttt{+01:00} chez SahelLog), le dédoublonnage des $4\,371$ événements de livraison, le masquage PII par expressions régulières et l'isolation des rejets dans \texttt{argent.anomalies\_*}.
+
+\subsection{Traitement des quatre incidents de début 2026}
+L'exécution de l'historique 2022--2025 suivie de la simulation des $59$ nuits de janvier--février 2026 valide les quatre critères d'acceptation dans \texttt{audit.etl\_journal} :
+\begin{enumerate}[noitemsep]
+    \item \textbf{14/01/2026 (\texttt{tickets\_20260114.csv}, $0$ octet)} : bloqué avant écriture avec émission d'une alerte critique.
+    \item \textbf{15/01/2026 (\texttt{ventes\_20260115 (1).csv})} : ignoré automatiquement grâce à son empreinte cryptographique \textbf{SHA-256} identique à l'original (aucune des $227$ lignes n'est chargée en double).
+    \item \textbf{02/02/2026 (\texttt{tickets\_20260202.csv}, $7$ lignes vs moyenne $30\text{ j}$ de $18{,}3$)} : bloqué par le garde-fou de volume ($<50~\%$), puis chargé via la commande supervisée \texttt{forcer} après validation du Data Steward avec motif tracé (\textit{« nouvel outil de support, compte rendu du 21/01/2026 »}).
+    \item \textbf{À partir du 02/02/2026 (\texttt{avis\_202602*.jsonl})} : détection des notes sur $10$ (\textit{EchoAvis}) avec alerte de vigilance et conversion automatique sur $5$ en couche argent.
+\end{enumerate}
+
+\subsection{Publication atomique Bleu/Vert et orchestration}
+Pour garantir qu'aucun décideur ni agent IA ne lise jamais un état intermédiaire non testé, l'orchestrateur \texttt{orchestrer.py} implémente une \textbf{bascule atomique Bleu/Vert} : les modèles et les $48$ tests \texttt{dbt} sont exécutés dans des schémas isolés (\texttt{argent\_build}, \texttt{or\_build}, \texttt{semantique\_build}). Si et seulement si $100~\%$ des tests réussissent, une unique transaction SQL renomme les schémas en production via \texttt{ALTER SCHEMA ... RENAME} et rétablit les privilèges \texttt{GRANT}.
+
+Le DAG Apache Airflow \texttt{novadar\_voix\_du\_client\_nocturne} (\texttt{airflow/dags/pipeline\_nocturne.py}) enchaîne ces mêmes étapes chaque nuit à $02\text{h}00$. Exécuté en conditions réelles dans le conteneur \texttt{apache/airflow:2.10.4}, il s'est achevé au statut \texttt{success} sur ses trois tâches.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/airflow_dag_success.png}
+    \caption{Exécution complète et réussie du DAG \texttt{novadar\_voix\_du\_client\_nocturne} dans l'interface Apache Airflow.}
+    \label{fig:airflow_dag}
+\end{figure}
+
+\paragraph{Choix techniques assumés (Lot 3).}
+À l'instar du projet de référence corrigé, le contrôle qualité s'appuie sur les garde-fous Python d'ingestion et les $48$ tests \texttt{dbt} natifs (génériques et singuliers) plutôt que sur \textit{Great Expectations}, évitant une redondance de métadonnées tout en maintenant les tables d'anomalies et le blocage atomique. De même, \texttt{orchestrer.py} offre un point d'entrée léger et déterministe pour le développement et les tests CI, strictement miroir du DAG Airflow de production.
+
+% ==============================================================================
+% 4. ANALYSES OLAP ET DIAGNOSTIC CAUSAL (LOT 4)
+% ==============================================================================
+\section{Cubes et analyses OLAP (Lot 4)}
+
+\subsection{Architecture ROLAP et définition des trois cubes}
+L'architecture retenue est un \textbf{ROLAP hybride sur PostgreSQL 16}, justifié par le partage d'une source sémantique unique entre les requêtes analytiques, les tableaux de bord Streamlit et l'assistant IA, avec une latence inférieure à $50\text{ ms}$ grâce à l'indexation B-Tree et à la table périodique \texttt{fait\_satisfaction\_produit\_mois}. Les trois cubes (\textit{Ventes et Retours}, \textit{Livraison}, \textit{Satisfaction}) exposent uniquement des mesures sommables ou des ratios calculés après agrégation.
+
+\subsection{Diagnostic OLAP chaîné en six opérations et drill-across}
+Le catalogue \texttt{bi/olap/} ($12$ requêtes SQL mobilisant \texttt{ROLLUP}, \texttt{CUBE}, \texttt{GROUPING SETS}, \texttt{LAG} et \texttt{RANK}, complétées par des équivalents DAX et MDX) établit le diagnostic causal suivant :
+\begin{enumerate}[noitemsep]
+    \item \textbf{Roll-up enseigne} : le taux de retour global progresse de $5{,}2~\%$ ($4\,828 / 92\,166$) en 2024 à $6{,}8~\%$ ($6\,915 / 102\,195$) en 2025 ($+2\,087$ unités).
+    \item \textbf{Drill-down catégories} : seul le \textit{Petit électroménager} décroche ($4{,}6~\% \rightarrow 8{,}6~\%$), les quatre autres catégories demeurant stables.
+    \item \textbf{Drill-down produits (\texttt{RANK})} : parmi les références $\ge 200$ ventes, les trois premiers rangs appartiennent à la gamme \textit{Vitalis} (\textit{Blender 800 Pro} $21{,}4~\%$, \textit{Blender 600} $21{,}3~\%$, \textit{Hachoir 300} $11{,}2~\%$ ; soit $22{,}9~\%$ sur les blenders depuis mars 2025).
+    \item \textbf{Dice SCD 2 fournisseur} : le fournisseur \texttt{F07} atteint $20{,}9~\%$ de retours en 2025 contre $5{,}0$ à $6{,}0~\%$ pour les autres.
+    \item \textbf{Pivot Motif $\times$ Mois} : sur le petit électroménager, les retours pour motif \textit{Défectueux} (\texttt{DEF}) quadruplent dès mars 2025 ($40$ en février $\rightarrow 157$ en mars).
+    \item \textbf{Drill-through} : dénombrement exact de $1\,603$ unités Vitalis \texttt{F07} retournées pour défaut et $7\,489$ unités vendues non retournées (dont $5\,351$ blenders) éligibles à un rappel proactif.
+\end{enumerate}
+
+Un second diagnostic par \textbf{drill-across} entre \textit{Livraison} et \textit{Satisfaction} au second semestre 2025 montre que \textit{SahelLog} (introduit dans le Sud le $01/07/2025$) chute à \textbf{$70{,}9~\%$} de livraisons à temps (contre $91{,}1~\%$ au S2 2024) avec \textbf{$4{,}7~\%$} de colis endommagés (vs $0{,}9~\%$ pour \textit{RapidColis}). Le NPS de la région Sud tombe de $32{,}6$ à \textbf{$21{,}2$}, et celui des commandes contenant un produit Vitalis \texttt{F07} à \textbf{$17{,}5$} (contre $38{,}7$ pour les autres).
+
+Enfin, la décomposition arithmétique de l'écart des retours (analyse \texttt{a12}) établit que l'effet volume explique $+516$ unités ($25~\%$), l'effet taux de la gamme \textit{Vitalis} $+1\,280$ unités ($61~\%$ de pur effet taux ; $+1\,334$ soit $64~\%$ en hausse brute) et l'effet taux des autres produits $+291$ unités ($14~\%$).
+
+% ==============================================================================
+% 5. COUCHE SÉMANTIQUE, SÉCURITÉ ET RESTITUTION BI (LOT 5)
+% ==============================================================================
+\section{Couche sémantique, sécurité RBAC et tableaux de bord (Lot 5)}
+
+\subsection{Sécurité au niveau des lignes dans PostgreSQL et architecture conteneurisée}
+Plutôt que de dupliquer des formules DAX dans un fichier Power BI limité à Windows, l'ensemble des règles de calcul est centralisé dans les $12$ vues du schéma \texttt{semantique}. Des rôles dédiés (\texttt{bi\_lecteur}, \texttt{assistant\_lecteur} et cinq rôles régionaux \texttt{resp\_nord}, \texttt{resp\_centre}, \texttt{resp\_fes\_meknes}, \texttt{resp\_oriental}, \texttt{resp\_sud}) disposent d'un accès en lecture seule strictement limité à ce schéma. Chaque vue régionale active l'option PostgreSQL \texttt{security\_barrier = true} et filtre les lignes selon \texttt{current\_user} via la table d'habilitations, empêchant toute fuite inter-régions.
+
+D'un point de vue DevOps, l'interface BI et le microservice d'inférence NLP sont déployés dans deux images Docker multi-stage dédiées sous utilisateur non-root (\texttt{novadar}, UID $10001$) avec contrôles de santé natifs : \texttt{novadar-nlp-api} ($649\text{ Mo}$) et \texttt{novadar-bi-assistant} ($1{,}26\text{ Go}$), réduisant significativement l'empreinte par rapport à une image monolithique ($1{,}91\text{ Go}$).
+
+\subsection{Restitution Streamlit à trois niveaux décisionnels}
+L'application unifiée (\texttt{bi/app.py}) décline les indicateurs sur trois horizons de décision :
+\begin{itemize}[noitemsep]
+    \item \textbf{Tableau de bord Stratégique (Directrice Générale)} : $8$ cartes KPI classées selon les $4$ perspectives du \textit{Balanced Scorecard} (avec accès direct à la fiche indicateur), bandeaux d'alerte de rupture de série et de dérive MLOps, courbes pluriannuelles 2022--2026 et encadré synthétique validant le \textit{test des 30 secondes}.
+    \item \textbf{Tableau de bord Tactique} : classement produits/fournisseurs SCD 2, comparaison OTD transporteurs $\times$ régions et répartition pondérée des thèmes d'avis négatifs.
+    \item \textbf{Tableau de bord Opérationnel} : suivi hebdomadaire des tickets (mettant en évidence la rupture d'outil de février 2026) et du délai médian face au SLA de $48\text{ h}$, alertes produits sur $4$ semaines glissantes et file des derniers avis négatifs masqués filtrée par région.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/tdb_strategique_bsc.png}
+    \caption{Tableau de bord Stratégique Streamlit : \textit{Balanced Scorecard}, bandeaux de gouvernance et diagnostic flash.}
+    \label{fig:tdb_strategique}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/tdb_tactique.png}
+    \caption{Tableau de bord Tactique : classement des produits Vitalis, comparaison SCD 2 des fournisseurs et thèmes pondérés.}
+    \label{fig:tdb_tactique}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/tdb_operationnel.png}
+    \caption{Tableau de bord Opérationnel : rupture Helpdesk v2 du 02/02/2026, délai médian SAV et alertes pannes 4 semaines.}
+    \label{fig:tdb_operationnel}
+\end{figure}
+
+% ==============================================================================
+% 6. INTELLIGENCE TEXTUELLE ET MLOPS EN PRODUCTION (LOT 6)
+% ==============================================================================
+\section{Intelligence textuelle en production et MLOps (Lot 6)}
+
+\subsection{Comparaison d'approches, calibration et audit d'annotations}
+Sur les $3\,000$ avis annotés par l'équipe qualité (séparation stratifiée $2\,400$ entraînement / $600$ test), deux approches multi-label sont comparées et suivies dans \textbf{MLflow} :
+\begin{enumerate}[noitemsep]
+    \item \textbf{Approche de référence (Baseline)} : TF-IDF sur les mots ($1$--$2$ grammes) et régression logistique \textit{One-vs-Rest} au seuil fixe $0{,}50$, atteignant un \textbf{$F_1$ macro de $0{,}7839$} (insuffisant sur les thèmes rares : \texttt{LIV\_ETAT} à $0{,}2857$ et \texttt{SAV\_REMB} à $0{,}4000$).
+    \item \textbf{Approche retenue (Champion)} : combinaison TF-IDF mots ($1$--$2$g) et sous-mots caractères \texttt{char\_wb} ($3$--$5$g) avec régression logistique pondérée, calibration sigmoïde en validation croisée ($5$ plis) et optimisation des seuils par thème hors-échantillon. Le modèle atteint un \textbf{$F_1$ macro de $0{,}9303$} (cible $\ge 0{,}85$), en particulier grâce au bond sur \texttt{SAV\_REMB} ($0{,}9091$) et \texttt{LIV\_ETAT} ($0{,}8387$).
+\end{enumerate}
+
+Un classifieur de polarité textuel plafonne à $F_1 = 0{,}5810$ car les notes neutres ($3/5$) accompagnent souvent des critiques factuelles de délai ; la note convertie fait donc foi pour les avis, le modèle servant uniquement aux flux sans note (tickets). Par ailleurs, une validation croisée hors-échantillon repère automatiquement \textbf{$127$ erreurs d'annotation} probables dans le jeu qualité, signalées pour revue sans altération manuelle du fichier brut.
+
+\subsection{Mise en service FastAPI, surveillance PSI et fiche modèle}
+Exposé par le conteneur FastAPI (\texttt{api/main.py}), le modèle classe en moins de $200\text{ ms}$ tout verbatim avec masquage PII préalable et extraction des termes les plus contributifs. En batch nocturne, \texttt{ml/scorer.py} a classé \textbf{$73\,696$ verbatims} ($82\,543$ lignes dans \texttt{or.pont\_verbatim\_theme}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/fastapi_swagger.png}
+    \caption{Interface OpenAPI du microservice d'inférence NLP \texttt{novadar-nlp-api} (masquage PII, probabilités calibrées et termes contributifs).}
+    \label{fig:fastapi}
+\end{figure}
+
+La surveillance hebdomadaire par indice \textbf{PSI} (\texttt{ml/derive.py}, seuil critique $0{,}25$) détecte dès la semaine du $02/02/2026$ une dérive majeure sur la longueur des tickets (\textbf{PSI $= 9{,}22$}, médiane réduite à la première phrase par Helpdesk v2) et sur la plateforme source des avis (\textit{EchoAvis}), levant une alerte affichée en bandeau sur les tableaux de bord. La fiche modèle inscrit explicitement l'interdiction d'évaluer individuellement un conseiller ou de sanctionner automatiquement un fournisseur sans revue humaine.
+
+% ==============================================================================
+% 7. ASSISTANT BI CONVERSATIONNEL ET AGENT SUPERVISÉ (LOT 7)
+% ==============================================================================
+\section{Assistant BI conversationnel et agent supervisé (Lot 7)}
+
+\subsection{Interprétation Pydantic, graphiques à la volée et boucle ReAct}
+Le modèle de langage (\textbf{Gemini} \texttt{gemini-3.5-flash-lite} via l'API Interactions) \textbf{n'écrit jamais de SQL} et \textbf{ne calcule aucun chiffre}. La question utilisateur est traduite en un contrat JSON \texttt{RequeteSemantique} validé par \textbf{Pydantic} sur le catalogue fermé du Lot 5, puis compilée en SQL paramétré en lecture seule. Le choix du graphique suit des règles déterministes (courbe pour une évolution, barres pour une comparaison, barres empilées à $100~\%$ pour une répartition, nuage de points pour deux mesures croisées) et produit une spécification \textbf{Vega-Lite v5} validée avant rendu Plotly.
+
+Pour les questions causales, un agent \textbf{ReAct} borné à $8$ étapes enchaîne six outils en lecture seule : \texttt{interroger\_kpi}, \texttt{generer\_graphique}, \texttt{decomposer\_ecart}, \texttt{rechercher\_verbatims}, \texttt{rechercher\_documents} (filtré par droits RBAC \textit{avant} tout classement BM25 + TF-IDF RRF) et \texttt{chiffrer\_action}.
+
+\subsection{Contrôleur automatique, résistance aux injections et évaluation}
+Un contrôleur déterministe (\texttt{controler\_synthese}) audite chaque synthèse avant affichage : il vérifie que $100~\%$ des nombres cités figurent dans les observations d'outils, que les citations correspondent aux sources récupérées, qu'aucun document confidentiel n'est divulgué à un responsable de magasin et qu'aucune injection indirecte de prompt (présente dans l'avis d'octobre 2025, le ticket du $20/11/2025$ et le compte rendu du $10/12/2025$) n'est exécutée.
+
+Sur le jeu d'évaluation de $40$ questions (incluant $5$ tentatives d'injection, des demandes de données personnelles et des questions ambiguës), le système obtient \textbf{$39/40$ ($97{,}5~\%$)} et génère $20$ graphiques Vega-Lite conformes. Toute note causale reste au statut \textit{À valider} jusqu'à décision humaine journalisée dans \texttt{audit.journal\_agent}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/assistant_reponse_causes.png}
+    \caption{Interface de l'Assistant BI : graphique généré à la volée, contrôleur sémantique conforme ($33$ nombres et $5$ citations vérifiés) et validation humaine.}
+    \label{fig:assistant_bi}
+\end{figure}
+
+% ==============================================================================
+% 8. NOTE DE DÉCISION, VALIDATION GLOBALE ET PERSPECTIVES
+% ==============================================================================
+\section{Synthèse des tests, note de décision et perspectives}
+
+\subsection{Bilan des vérifications automatisées (Quality Gates)}
+L'ensemble de la chaîne a été rejoué et vérifié après les derniers correctifs :
+\begin{itemize}[noitemsep]
+    \item \textbf{Quality Gate 0 (\texttt{verifier\_reperes.py})} : $20/20$ repères officiels exacts à la décimale près.
+    \item \textbf{Entrepôt \texttt{dbt}} : $49/49$ modèles construits, $48/48$ tests de qualité réussis (intégrité SCD 2, zéro PII résiduel, MDM $700$ doublons).
+    \item \textbf{Suite \texttt{pytest} globale} : \textbf{$51/51$ tests réussis} couvrant les $4$ incidents d'ingestion ($5$ tests), l'étanchéité RBAC/RLS PostgreSQL ($35$ tests), l'API NLP et la table de pont ($4$ tests), l'atomicité Bleu/Vert ($1$ test) et l'assistant IA ($6$ tests dont le banc des $40$ questions).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/pytest_recette.png}
+    \caption{Exécution complète de la suite de tests d'intégration, de sécurité RBAC et d'évaluation IA ($51/51$ réussis).}
+    \label{fig:pytest}
+\end{figure}
+
+\subsection{Recommandation à la Directrice Générale (Budget 1,5 MDH)}
+La note de synthèse soumise à validation recommande l'\textbf{Option A ($1\,499\,100\text{ DH}$)} traitant conjointement les deux causes racines :
+\begin{enumerate}[noitemsep]
+    \item \textbf{Action $A_2$ ($180\,000\text{ DH}$)} : contrôle qualité renforcé par échantillonnage à réception sur les lots \texttt{F07}.
+    \item \textbf{Action $A_3$ ($92\,700\text{ DH}$)} : retour au transporteur \textit{AtlasExpress} sur la région Sud ($\approx 10\,300$ colis $\times 9\text{ DH}$), rétablissant l'OTD au-dessus de $90~\%$.
+    \item \textbf{Action $A_1$ ($1\,226\,400\text{ DH}$)} : rappel et échange proactif de $2\,920$ blenders \textit{Vitalis F07} parmi le parc actif à risque.
+\end{enumerate}
+
+\subsection{Perspectives d'évolution}
+Trois axes d'enrichissement technologique sont identifiés pour une phase ultérieure :
+\begin{itemize}[noitemsep]
+    \item \textbf{Indexation sémantique dense (\texttt{sentence-transformers} + \texttt{pgvector})} : bien que l'extension \texttt{vector} soit déjà activée dans PostgreSQL~16, le système actuel exploite une recherche hybride lexicale/sous-lexicale (BM25 + TF-IDF caractères RRF). L'ajout d'un modèle de plongements multilingues dans le schéma \texttt{rag} permettra de traiter nativement les verbatims en arabe et en darija.
+    \item \textbf{Gouvernance déclarative avancée} : intégration éventuelle de \textit{Great Expectations} pour exposer des \textit{Data Docs} complémentaires aux tests \texttt{dbt} existants.
+    \item \textbf{Analytics prescriptif (Partie III)} : passage de l'optimisation linéaire MILP prototypée dans \texttt{analytics/optimisation\_budget.py} à une simulation stochastique (Monte Carlo) intégrant l'incertitude sur les effets du catalogue d'actions.
+\end{itemize}
+
+\end{document}
