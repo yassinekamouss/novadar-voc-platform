@@ -69,7 +69,9 @@ def page_assistant(cle_role: str):
     with col_g:
         if res["figure_plotly"] is not None:
             st.plotly_chart(res["figure_plotly"], use_container_width=True)
-            with st.expander("📐 Spécification Vega-Lite v5 validée & Données compilées"):
+            if res["spec_graphique"] and res["spec_graphique"].get("usermeta", {}).get("source"):
+                st.caption(f"📌 {res['spec_graphique']['usermeta']['source']}")
+            with st.expander("📐 Spécification Vega-Lite v5 validée & Données compilées", expanded=False):
                 st.json(res["spec_graphique"])
                 st.dataframe(pd.DataFrame(res["donnees"]), use_container_width=True, hide_index=True)
         else:
@@ -79,6 +81,15 @@ def page_assistant(cle_role: str):
                 st.dataframe(pd.DataFrame(res["donnees"]), use_container_width=True, hide_index=True)
 
     with col_d:
+        libelles_statut = {
+            "a_valider": ("À valider", ORANGE),
+            "validee": ("Validée ✔", GREEN),
+            "rejetee": ("Rejetée ✖", RED),
+            "repondu": ("Répondu", "#1B365D"),
+            "refusee": ("Refusée (Gouvernance)", RED),
+        }
+        statut_lbl, statut_col = libelles_statut.get(res["statut"], (res["statut"], ORANGE))
+
         badge_couleur = GREEN if ctrl["valide"] else RED
         st.markdown(
             f"<div style='border-left:5px solid {badge_couleur};background:#F8FAFC;padding:8px 12px;border-radius:4px;margin-bottom:8px;font-size:13px'>"
@@ -91,13 +102,14 @@ def page_assistant(cle_role: str):
         )
 
         st.markdown(
-            f"<div style='border:1px solid #CBD5E1;border-radius:8px;padding:14px 16px;background:#FFFFFF'>"
-            f"<div style='font-size:12px;color:#64748B;margin-bottom:6px'>Exécution <code>{res['id_execution'][:8]}</code> · "
-            f"Moteur : <code>{res['moteur']}</code> · Statut : <b style='color:{ORANGE}'>{res['statut']}</b></div>",
+            f"<div style='border:1px solid #CBD5E1;border-radius:8px;padding:12px 16px;background:#FFFFFF;margin-bottom:8px'>"
+            f"<div style='font-size:12.5px;color:#475569'>Exécution <code>{res['id_execution'][:8]}</code> · "
+            f"Moteur : <code>{res['moteur']}</code> · "
+            f"Statut : <span style='background:#F1F5F9;color:{statut_col};padding:2px 8px;border-radius:4px;font-weight:700'>{statut_lbl}</span></div>"
+            f"</div>",
             unsafe_allow_html=True,
         )
         st.markdown(res["synthese"])
-        st.markdown("</div>", unsafe_allow_html=True)
 
         if res["statut"] == "a_valider":
             st.markdown("**Supervision humaine obligatoire avant diffusion de la note :**")
@@ -114,7 +126,7 @@ def page_assistant(cle_role: str):
 
     # Bloc 2 : Trace d'audit complète de l'agent ReAct
     if res["etapes"]:
-        with st.expander(f"🔎 Trace complète de l'agent ({len(res['etapes'])}/{8} étapes ReAct) & Requête sémantique JSON", expanded=True):
+        with st.expander(f"🔎 Trace complète de l'agent ({len(res['etapes'])}/{8} étapes ReAct) & Requête sémantique JSON", expanded=False):
             t_etapes = pd.DataFrame([
                 {
                     "Étape": e["etape"],

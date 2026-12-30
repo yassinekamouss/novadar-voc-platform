@@ -472,6 +472,7 @@ def main():
             options=list(ROLES_UI.keys()),
             format_func=lambda k: ROLES_UI[k][0],
             index=0,
+            help="Détermine le rôle SQL PostgreSQL (filtrage régional security_barrier) et les documents RAG autorisés (public, interne, confidentiel).",
         )
 
         pages = {
@@ -485,7 +486,13 @@ def main():
 
         choix = st.radio("Espace décisionnel", options=list(pages.keys()), format_func=lambda k: pages[k], index=0)
         st.divider()
-        st.caption("Gouvernance Loi 09-08 : Zéro PII exposée · Couche sémantique unique · Bascule atomique Bleu/Vert.")
+        st.markdown(
+            "<div style='font-size:12.5px;color:#334155;line-height:1.4'>"
+            "<b>Gouvernance Loi 09-08</b><br>"
+            "Zéro PII exposée · Couche sémantique unique · Bascule atomique Bleu/Vert"
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
     if choix == "strategique":
         page_strategique(cle_role)

@@ -10,7 +10,7 @@ BLUE = "#2B6CB0"
 ORANGE = "#C55A11"
 RED = "#C00000"
 GREEN = "#2E7D32"
-GREY = "#64748B"
+GREY = "#475569"
 
 PG_HOST = os.environ.get("POSTGRES_HOST", "localhost")
 PG_PORT = int(os.environ.get("POSTGRES_PORT", "5432"))
@@ -22,13 +22,13 @@ DSN_BI_DEFAULT = os.environ.get(
 REG_PWD = os.environ.get("VOC_REGION_PASSWORD", "voc_region_readonly")
 
 ROLES_UI = {
-    "direction_generale": ("Directrice Générale (accès complet + confidentiel)", "bi_lecteur"),
-    "direction_metier": ("Direction CX / Qualité / Logistique (interne)", "bi_lecteur"),
-    "resp_sud": ("Responsable Magasins Région Sud (Marrakech / Agadir)", "resp_sud"),
-    "resp_centre": ("Responsable Magasins Région Centre (Casablanca / Rabat)", "resp_centre"),
-    "resp_nord": ("Responsable Magasins Région Nord (Tanger)", "resp_nord"),
-    "resp_fes_meknes": ("Responsable Magasin Fès-Meknès (Fès)", "resp_fes_meknes"),
-    "resp_oriental": ("Responsable Région Oriental", "resp_oriental"),
+    "direction_generale": ("Directrice Générale (Complet)", "bi_lecteur"),
+    "direction_metier": ("Direction CX / Qualité (Interne)", "bi_lecteur"),
+    "resp_sud": ("Magasins Sud (Marrakech / Agadir)", "resp_sud"),
+    "resp_centre": ("Magasins Centre (Casa / Rabat)", "resp_centre"),
+    "resp_nord": ("Magasins Nord (Tanger)", "resp_nord"),
+    "resp_fes_meknes": ("Magasin Fès-Meknès (Fès)", "resp_fes_meknes"),
+    "resp_oriental": ("Région Oriental", "resp_oriental"),
 }
 
 FICHES_KPI = {

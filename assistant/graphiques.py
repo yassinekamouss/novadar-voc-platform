@@ -98,6 +98,7 @@ def generer_spec_et_figure(req: RequeteSemantique, res_kpi: dict[str, Any]) -> t
     spec_brute = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": titre,
+        "padding": {"bottom": 20},
         "data": {"name": "resultat_requete_semantique", "values": donnees},
         "mark": vega_mark,
         "encoding": encoding,
@@ -164,10 +165,6 @@ def generer_spec_et_figure(req: RequeteSemantique, res_kpi: dict[str, Any]) -> t
 
     fig.update_layout(
         height=390,
-        margin=dict(t=52, b=45),
-        annotations=[dict(
-            text=source_txt, showarrow=False, xref="paper", yref="paper",
-            x=0, y=-0.16, font=dict(size=11, color="#64748B"),
-        )],
+        margin=dict(t=52, b=24),
     )
     return spec_validee, fig
