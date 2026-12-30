@@ -35,7 +35,7 @@ with DAG(
 
     construire_et_publier = BashOperator(
         task_id="construire_classer_tester_publier_atomique",
-        bash_command=f"cd {PROJET_DIR} && python orchestrer.py --sans-ingestion",
+        bash_command=f"cd {PROJET_DIR} && DBT_LOG_PATH=/tmp/dbt_logs DBT_TARGET_PATH=/tmp/dbt_target python orchestrer.py --sans-ingestion",
     )
 
     surveiller_derive = BashOperator(
