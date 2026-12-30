@@ -32,9 +32,11 @@ from bi.composants import (
 
 warnings.filterwarnings("ignore")
 
+LOGO_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "logo", "novadar_logo.png"))
+
 st.set_page_config(
     page_title="NovaDar — Pilotage Voix du Client & Assistant BI",
-    page_icon="📊",
+    page_icon=LOGO_PATH if os.path.exists(LOGO_PATH) else "📊",
     layout="wide",
 )
 
@@ -463,7 +465,9 @@ def page_operationnelle(cle_role: str):
 
 def main():
     with st.sidebar:
-        st.markdown(f"<h3 style='color:{NAVY};margin-bottom:0'>NovaDar · Voix du Client</h3>", unsafe_allow_html=True)
+        if os.path.exists(LOGO_PATH):
+            st.image(LOGO_PATH, use_container_width=True)
+        st.markdown(f"<h3 style='color:{NAVY};margin-top:4px;margin-bottom:0'>NovaDar · Voix du Client</h3>", unsafe_allow_html=True)
         st.caption("Plateforme SID, MLOps & Assistant Décisionnel")
         st.divider()
 

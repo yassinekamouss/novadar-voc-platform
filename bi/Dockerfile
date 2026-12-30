@@ -30,6 +30,7 @@ WORKDIR /app
 
 COPY --from=builder /opt/venv /opt/venv
 COPY --chown=novadar:novadar .streamlit/ /app/.streamlit/
+COPY --chown=novadar:novadar logo/ /app/logo/
 COPY --chown=novadar:novadar bi/__init__.py bi/app.py bi/composants.py /app/bi/
 COPY --chown=novadar:novadar assistant/ /app/assistant/
 COPY --chown=novadar:novadar analytics/ /app/analytics/
